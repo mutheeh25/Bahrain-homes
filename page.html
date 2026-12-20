@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bahrain Home Match</title>
+<meta name="description" content="Studio, 1BHK and 2BHK apartments in Bahrain. Get matching options on WhatsApp.">
+<meta name="theme-color" content="#0f3b3a">
+<style>
+:root{--ink:#10211f;--teal:#0f3b3a;--sand:#f3efe6;--paper:#fffdf8;--line:#d9d2c3;--sun:#e8a33d;--wa:#1faa59;--muted:#51605d}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.65 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper)}
+h1,h2,a.btn,.logo,nav a{font-family:"Trebuchet MS",Verdana,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{background:var(--teal);color:#fff}
+header .wrap{max-width:1040px;display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
+.logo{color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.btn{display:inline-block;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:6px}
+.btn.big{font-size:17px;padding:14px 22px}
+.hero{background:var(--sand);padding:36px 0}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px}
+.hero p{margin:0;color:var(--muted)}
+main section{padding:26px 0 0}
+h2{font-size:21px;margin:0 0 8px}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+.cta{margin:36px 0;background:var(--teal);color:#fff;border-radius:8px;padding:24px}
+.cta h2{margin:0 0 6px}
+.cta p{margin:0 0 16px;color:#cfe3e0}
+.back{display:inline-block;margin:0 0 40px;color:var(--teal);font-family:"Trebuchet MS",sans-serif;font-weight:700}
+footer{background:var(--teal);color:#cfe3e0;padding:24px 0;font-size:14px}
+footer a{color:#fff}
+.fab{position:fixed;right:16px;bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.3);border-radius:40px;padding:14px 20px;font-size:16px;z-index:9}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">Bahrain Home Match</a><a class="btn" id="hb" href="#">WhatsApp us</a></div></header>
+<div class="hero"><div class="wrap"><h1 id="h"></h1><p id="d"></p></div></div>
+<main class="wrap" id="m"></main>
+<footer><div class="wrap">
+<p>Bahrain Home Match · WhatsApp <a href="https://wa.me/97334086626">+973 3408 6626</a></p>
+<p>Availability changes quickly and is confirmed with the landlord or authorised agent. <a href="/privacy">Privacy</a> · <a href="/about">About</a> · <a href="/contact">Contact</a></p>
+</div></footer>
+<a class="btn fab" id="fb" href="#">Chat on WhatsApp</a>
+<script>
+var W='https://wa.me/97334086626?text=';
+var P={
+'seef-apartments':{t:'Apartments in Seef, Bahrain',d:"Seef is Bahrain's business and shopping district, with offices, malls and restaurants close together.",p:['Seef suits people who work nearby or want shops and cafés within a short drive. Buildings range from older blocks to newer towers, so facilities and condition differ a lot.'],s:[['Good for',['Professionals working in or near Seef','Anyone who wants malls and restaurants close to home','Easy access to central Manama']],['Check before you rent',['Traffic at peak hours','Parking for you and your visitors','Building maintenance and who manages it','Whether electricity and water are included']]],m:'Hi, I am looking for an apartment in Seef.'},
+'juffair-apartments':{t:'Apartments in Juffair, Bahrain',d:'Juffair is a busy residential area with many apartment towers, cafés and restaurants.',p:['Juffair has a large choice of buildings, which makes it easy to compare. It is popular with expats and people who like having dining close by.'],s:[['Good for',['Singles and couples who want plenty of choice','People who like cafés and restaurants nearby','Renters comparing many buildings']],['Check before you rent',['Noise at night and on weekends','Parking availability','Distance to your workplace','Building age, lifts and maintenance']]],m:'Hi, I am looking for an apartment in Juffair.'},
+'bahrain-bay-apartments':{t:'Apartments in Bahrain Bay',d:"Bahrain Bay is a modern waterfront area on Manama's coast with newer buildings.",p:['Bahrain Bay is known for newer buildings and waterfront surroundings. Facilities and service charges vary by building, so compare them carefully.'],s:[['Good for',['People who want a newer building','Sea and waterfront surroundings','Central access to Manama']],['Check before you rent',['Which facilities are included, such as gym or pool','Any service charges on top of rent','Parking','Distance to daily shops']]],m:'Hi, I am looking for an apartment in Bahrain Bay.'},
+'amwaj-islands-properties':{t:'Apartments in Amwaj Islands',d:'Amwaj Islands is a man-made island community in the north-east with a marina and sea views.',p:['Amwaj Islands offers a quieter, sea-facing lifestyle. It is further from central Manama, so think about your daily travel.'],s:[['Good for',['Sea-view living','A quieter lifestyle','Residents who have a car']],['Check before you rent',['Travel time to work at rush hour','Taxi and bus options','Shops and services nearby','Parking']]],m:'Hi, I am looking for an apartment in Amwaj Islands.'},
+'manama-apartments':{t:'Apartments in Manama, Bahrain',d:'Manama is the capital, with central apartments close to shops, souqs and transport.',p:['Manama has a wide range of building ages and styles. Central living saves travel time, but condition and noise levels vary from street to street.'],s:[['Good for',['Central access to work, shops and services','Renters who want a wide choice of buildings']],['Check before you rent',['Parking','Street noise','Building condition and lifts','Whether electricity and water are included']]],m:'Hi, I am looking for an apartment in Manama.'},
+'studio-apartments-bahrain':{t:'Studio Apartments in Bahrain',d:'A studio is one open room that combines the bedroom and living area, with a kitchenette and bathroom.',p:['Studios usually cost less than larger homes and suit one person. Check how the space feels day to day before you decide.'],s:[['Good for',['One person','A lower monthly rent','A simple, compact home']],['Check before you rent',['Whether the kitchen is open or separate','Storage space','Furnished or unfurnished','Natural light and ventilation','Whether electricity and water are included']]],m:'Hi, I am looking for a studio in Bahrain.'},
+'1-bedroom-apartments-bahrain':{t:'1 Bedroom Apartments in Bahrain',d:'A 1BHK has a separate bedroom and living room, ideal for singles or couples.',p:['A 1BHK gives you more privacy and space than a studio. It also works well if you work from home.'],s:[['Good for',['Singles who want extra space','Couples','Working from home']],['Check before you rent',['Size of the living room','Balcony or no balcony','Furnished or unfurnished','Parking','Air conditioning type and running cost']]],m:'Hi, I am looking for a 1BHK in Bahrain.'},
+'2-bedroom-apartments-bahrain':{t:'2 Bedroom Apartments in Bahrain',d:'A 2BHK has two bedrooms, suited to families, flatmates or a home office.',p:['A 2BHK gives flexibility for a family, a shared home or a spare room. Bigger homes mean more to check before you sign.'],s:[['Good for',['Families','Flatmates sharing rent','A couple with a home office']],['Check before you rent',['Number of bathrooms','How rent is split if sharing, and whose names are on the contract','Distance to schools and work','Parking for two cars']]],m:'Hi, I am looking for a 2BHK in Bahrain.'},
+'about':{t:'About Bahrain Home Match',d:'We help people find a studio, 1BHK or 2BHK in Bahrain.',p:['Bahrain Home Match helps people looking for a studio, 1BHK or 2BHK in Bahrain. Send your area, budget and move-in date on WhatsApp and we reply with options that fit.','We speak English, Hindi and Malayalam.','Add a short line here about who you are and your experience with Bahrain property.'],m:'Hi, I would like to know more about Bahrain Home Match.'},
+'contact':{t:'Contact us',d:'The fastest way to reach us is WhatsApp.',p:['Message us on WhatsApp at +973 3408 6626. Tell us the home type, area, budget and move-in date.','Add your reply hours here, for example: Daily, 9 am to 9 pm.'],m:'Hi, I am looking for an apartment in Bahrain.'},
+'privacy':{t:'Privacy',d:'How this website handles your details.',p:['When you use the form on this site, your answers are placed into a WhatsApp message on your own phone. Nothing is sent until you press send in WhatsApp.','This site does not store your form answers. Once you message us, WhatsApp terms apply, and we use your details only to reply about your home search.','Our website host may keep standard visit logs, such as IP address and browser type. Message us on WhatsApp with any question about your data.'],m:'Hi, I have a question about privacy.'}
+};
+var k=location.pathname.replace(/^\/+|\/+$/g,'');
+var D=P[k]||{t:'Page not found',d:'This page does not exist.',p:['Go back to the homepage to find what you need.'],m:'Hi, I am looking for an apartment in Bahrain.'};
+document.title=D.t+' | Bahrain Home Match';
+document.querySelector('meta[name=description]').setAttribute('content',D.d);
+document.getElementById('h').textContent=D.t;
+document.getElementById('d').textContent=D.d;
+var link=W+encodeURIComponent(D.m);
+document.getElementById('hb').href=link;
+document.getElementById('fb').href=link;
+var h='';
+(D.p||[]).forEach(function(x){h+='<section><p>'+x+'</p></section>'});
+(D.s||[]).forEach(function(s){h+='<section><h2>'+s[0]+'</h2><ul>'+s[1].map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul></section>'});
+h+='<div class="cta"><h2>Tell us what you need</h2><p>Send your home type, area, budget and move-in date. We reply on WhatsApp.</p><a class="btn big" href="'+link+'">Message us on WhatsApp</a></div><a class="back" href="/">Back to homepage</a>';
+document.getElementById('m').innerHTML=h;
+</script>
+</body>
+</html>
