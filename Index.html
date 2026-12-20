@@ -21,7 +21,10 @@ h1{font-size:clamp(22px,5.5vw,36px);line-height:1.1;margin:0 0 4px}
 .intro p{margin:0;color:var(--mut);font-size:13px}
 .tag{position:fixed;transform:translate(-50%,-100%);z-index:3;background:rgba(5,12,7,.85);border:1px solid var(--g2);color:var(--g);font-size:11px;padding:3px 8px;border-radius:12px;white-space:nowrap;cursor:pointer}
 .tag.on{background:var(--g);color:#031207;font-weight:700}
-#panel{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:640px;margin:0 auto;background:rgba(4,10,6,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--g2);border-radius:18px 18px 0 0;padding:14px 16px calc(12px + env(safe-area-inset-bottom))}
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:640px;margin:0 auto;background:rgba(4,10,6,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--g2);border-radius:18px 18px 0 0;padding:0 16px calc(12px + env(safe-area-inset-bottom));transition:transform .35s ease}
+#panel.min{transform:translateY(calc(100% - 78px))}
+.tg{display:block;width:100%;height:28px;background:none;border:0;cursor:pointer;padding:0;touch-action:none}
+.tg:after{content:"";display:block;width:48px;height:5px;border-radius:3px;background:var(--g2);margin:11px auto 0}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 h2{margin:0;font-size:20px;color:var(--g)}
 #panel p{margin:2px 0 0;color:var(--mut);font-size:14px}
@@ -34,6 +37,7 @@ input{width:100%;padding:11px;font:inherit;font-size:16px;background:#0a1a10;col
 nav.l{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
 nav.l a{color:var(--mut)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#panel{transition:none}}
 </style>
 </head>
 <body>
@@ -43,7 +47,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <div class="intro" id="i"><h1>Explore Bahrain in 3D</h1><p>Drag to rotate, pinch to zoom, tap a tower to pick your area.</p></div>
 
 <div id="panel">
+<button class="tg" id="tg" aria-expanded="true" aria-label="Hide panel"></button>
 <div class="top"><h2 id="an"></h2><a class="g" id="ag" href="#"></a></div>
+<div id="pb">
 <p id="ab"></p>
 <div class="seg" id="seg">
 <button data-t="Studio" aria-pressed="false">Studio</button>
@@ -53,10 +59,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <div class="r"><input id="bud" type="number" inputmode="numeric" min="0" placeholder="Budget, BD per month" aria-label="Monthly budget in BD"><button class="wa" id="go">Send to WhatsApp</button></div>
 <nav class="l"><a href="/studio-apartments-bahrain">Studio guide</a><a href="/1-bedroom-apartments-bahrain">1BHK guide</a><a href="/2-bedroom-apartments-bahrain">2BHK guide</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
 </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-var NUM='97334086626',typ='1BHK',sel=0,fx=function(){};
+var NUM='97334086626',typ='1BHK',sel=0,min=false,fx=function(){},fit=function(){};
 var A=[
 {n:'Seef',s:'seef-apartments',b:'Offices, malls and restaurants close together.',x:-4.2,z:-1.5,w:1.6,h:6.4},
 {n:'Juffair',s:'juffair-apartments',b:'Busy towers, cafés and dining. Popular with expats.',x:-1.6,z:2.6,w:1.5,h:4.6},
@@ -70,6 +77,13 @@ document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(
 $('go').onclick=function(){var a=A[sel],b=$('bud').value.trim();
 var m='Hi, I found you on Bahrain Home Match.\nLooking for: '+typ+'\nArea: '+a.n+'\nBudget: '+(b?'BD '+b+' per month':'Not sure yet');
 window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(m),'_blank','noopener')};
+
+function tgl(v){min=v===undefined?!min:v;$('panel').classList.toggle('min',min);$('pb').inert=min;
+$('tg').setAttribute('aria-expanded',!min);$('tg').setAttribute('aria-label',min?'Show panel':'Hide panel');fit()}
+var gy=null;
+$('tg').addEventListener('pointerdown',function(e){gy=e.clientY});
+$('tg').addEventListener('pointerup',function(e){if(gy===null)return;var d=e.clientY-gy;gy=null;tgl(d>18?true:d<-18?false:undefined)});
+$('tg').addEventListener('click',function(e){if(e.detail===0)tgl()});
 pick(0);
 
 try{
@@ -101,7 +115,7 @@ var pp=new Float32Array(900);for(var i=0;i<900;i+=3){pp[i]=(Math.random()-.5)*24
 var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
 var P=new THREE.Points(pg,new THREE.PointsMaterial({color:0x2dff7a,size:.07,transparent:true,opacity:.7}));S.add(P);
 
-var th=.6,ph=1.15,rad=24,trad=24,vth=0,idle=0,rw=1,tgt=new THREE.Vector3(0,2.5,0),ttg=new THREE.Vector3(0,2.5,0);
+var th=.6,ph=1.15,rad=24,trad=24,vth=0,idle=0,rw=1,off=0,toff=0,tgt=new THREE.Vector3(0,2.5,0),ttg=new THREE.Vector3(0,2.5,0);
 fx=function(i){var a=A[i];ttg.set(a.x*.6,a.h*.35,a.z*.6);rw=a.w*.85;ring.position.set(a.x,.03,a.z);
 T.forEach(function(t,j){t.d.classList.toggle('on',j===i);t.m.material.color.set(j===i?0xffffff:0x446655);t.e.material.opacity=j===i?1:.4})};
 fx(sel);
@@ -123,13 +137,15 @@ var RC=new THREE.Raycaster(),V=new THREE.Vector2();
 function tap(x,y){V.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);RC.setFromCamera(V,C);
 var h=RC.intersectObjects(T.map(function(t){return t.m}));if(h.length)pick(h[0].object.userData.i)}
 
-function rs(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;
-var ib=$('i').getBoundingClientRect().bottom,pt=h-$('panel').offsetHeight,off=Math.round(h/2-(ib+pt)/2);
-C.setViewOffset(w,h,0,off,w,h);C.updateProjectionMatrix()}
-addEventListener('resize',rs);rs();
+function view(){C.setViewOffset(innerWidth,innerHeight,0,Math.round(off),innerWidth,innerHeight);C.updateProjectionMatrix()}
+fit=function(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;
+var ib=$('i').getBoundingClientRect().bottom,pt=h-(min?78:$('panel').offsetHeight);toff=Math.round(h/2-(ib+pt)/2)};
+addEventListener('resize',function(){fit();off=toff;view()});
+fit();off=toff;view();
 
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,v3=new THREE.Vector3();
 function loop(t){requestAnimationFrame(loop);t*=.001;
+if(Math.abs(toff-off)>.4){off+=(toff-off)*(rm?1:.12);view()}
 if(!Object.keys(ptr).length){th+=vth;vth*=.94;idle++;if(!rm&&idle>180)th+=.0015}
 rad+=(trad-rad)*.08;tgt.lerp(ttg,.06);
 C.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));C.lookAt(tgt);
