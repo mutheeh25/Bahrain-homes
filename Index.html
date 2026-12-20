@@ -2,161 +2,143 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Studio, 1BHK & 2BHK Apartments in Bahrain | Bahrain Home Match</title>
-<meta name="description" content="Looking for a studio, 1BHK or 2BHK apartment in Bahrain? Tell us your area and budget and get matching options on WhatsApp.">
-<meta name="theme-color" content="#0f3b3a">
+<meta name="description" content="Explore Bahrain in 3D. Pick an area, choose a studio, 1BHK or 2BHK, and get matching options on WhatsApp.">
+<meta name="theme-color" content="#050805">
 <style>
-:root{--ink:#10211f;--teal:#0f3b3a;--sand:#f3efe6;--paper:#fffdf8;--line:#d9d2c3;--sun:#e8a33d;--wa:#1faa59;--muted:#51605d}
+:root{--g:#2dff7a;--g2:#12a850;--bg:#050805;--ink:#e8fff0;--mut:#8fb59d}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.6 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper)}
-h1,h2,h3,.ui,button,input,select,label,nav a{font-family:"Trebuchet MS",Verdana,sans-serif}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{background:var(--teal);color:#fff}
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
-.logo{font:700 18px "Trebuchet MS",sans-serif;text-decoration:none}
-header nav a{color:#cfe3e0;text-decoration:none;font-size:15px;margin-left:16px}
-.hero{background:var(--teal);color:#fff;padding:36px 0 56px}
-.hero .wrap{display:grid;gap:32px;grid-template-columns:1.1fr .9fr;align-items:start}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px}
-.hero p{color:#cfe3e0;max-width:46ch;margin:0 0 18px}
-.ticks{list-style:none;padding:0;margin:0;color:#e6f1ef;font-family:"Trebuchet MS",sans-serif;font-size:15px}
-.ticks li{padding:3px 0 3px 22px;position:relative}
-.ticks li:before{content:"✓";position:absolute;left:0;color:var(--sun)}
-form{background:var(--paper);color:var(--ink);border-radius:10px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-form h2{font-size:20px;margin:0 0 14px}
-label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
-input,select{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.seg label{margin:0;font-weight:400}
-.seg input{position:absolute;opacity:0;width:0}
-.seg span{display:block;text-align:center;padding:11px 4px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:#fff}
-.seg input:checked+span{background:var(--teal);color:#fff;border-color:var(--teal)}
-.seg input:focus-visible+span,input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-button.go{width:100%;margin-top:18px;padding:14px;font-size:17px;font-weight:700;background:var(--wa);color:#fff;border:0;border-radius:6px;cursor:pointer}
-.hero .small{font-size:13px;color:#51605d;margin:10px 0 0}
-section{padding:52px 0}
-section.alt{background:var(--sand)}
-h2.t{font-size:clamp(24px,3.5vw,32px);margin:0 0 8px}
-.lead{color:var(--muted);margin:0 0 26px;max-width:60ch}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px}
-.card h3{margin:0 0 6px;font-size:18px}
-.card p{margin:0 0 12px;font-size:15px;color:var(--muted)}
-.card a{font:700 14px "Trebuchet MS",sans-serif;color:var(--teal)}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.steps li{counter-increment:s;padding-left:46px;position:relative}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font:700 16px/34px "Trebuchet MS",sans-serif;text-align:center}
-.steps b{display:block;font-family:"Trebuchet MS",sans-serif}
-details{border-bottom:1px solid var(--line);padding:14px 0}
-summary{cursor:pointer;font:700 16px "Trebuchet MS",sans-serif}
-details p{margin:8px 0 0;color:var(--muted)}
-footer{background:var(--teal);color:#cfe3e0;padding:28px 0;font-size:14px}
-footer a{color:#fff}
-.fab{position:fixed;right:16px;bottom:16px;background:var(--wa);color:#fff;text-decoration:none;font:700 16px "Trebuchet MS",sans-serif;padding:14px 20px;border-radius:40px;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:9}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}header nav{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;z-index:5}
+.logo{font-weight:700;color:var(--ink);text-decoration:none}
+.logo b{color:var(--g)}
+.wa{background:var(--g);color:#031207;font:700 15px inherit;font-family:inherit;text-decoration:none;border:0;border-radius:24px;padding:10px 16px;cursor:pointer}
+.intro{position:fixed;top:calc(64px + env(safe-area-inset-top));left:16px;right:16px;z-index:4;pointer-events:none;max-width:520px}
+h1{font-size:clamp(26px,6vw,42px);line-height:1.1;margin:0 0 6px}
+.intro p{margin:0;color:var(--mut);font-size:14px}
+.tag{position:fixed;transform:translate(-50%,-100%);z-index:3;background:rgba(5,12,7,.85);border:1px solid var(--g2);color:var(--g);font-size:12px;padding:4px 9px;border-radius:12px;white-space:nowrap;cursor:pointer}
+.tag.on{background:var(--g);color:#031207;font-weight:700}
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:640px;margin:0 auto;background:rgba(4,10,6,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--g2);border-radius:18px 18px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h2{margin:0;font-size:20px;color:var(--g)}
+#panel p{margin:2px 0 0;color:var(--mut);font-size:14px}
+#panel a.g{color:var(--g);font-size:14px;white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 8px}
+.seg button{background:#0a1a10;color:var(--ink);border:1px solid #1d4a2c;border-radius:8px;padding:10px 4px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--g);color:#031207;border-color:var(--g);font-weight:700}
+.r{display:grid;grid-template-columns:1fr auto;gap:8px}
+input{width:100%;padding:11px;font:inherit;font-size:16px;background:#0a1a10;color:var(--ink);border:1px solid #1d4a2c;border-radius:8px}
+nav.l{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+nav.l a{color:var(--mut)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/">Bahrain Home Match</a>
-<nav><a href="#areas">Areas</a><a href="#types">Home types</a><a href="#faq">FAQ</a><a href="#find">Find my home</a></nav></div></header>
+<canvas id="c" aria-label="Interactive 3D model of Bahrain areas"></canvas>
+<header><a class="logo" href="/">Bahrain <b>Home Match</b></a>
+<a class="wa" href="https://wa.me/97334086626?text=Hi%2C%20I'm%20looking%20for%20an%20apartment%20in%20Bahrain.">WhatsApp us</a></header>
+<div class="intro"><h1>Explore Bahrain in 3D</h1><p>Drag to rotate, pinch to zoom, tap a tower to pick your area.</p></div>
 
-<main>
-<div class="hero"><div class="wrap">
-<div>
-<h1>Find a studio, 1BHK or 2BHK in Bahrain</h1>
-<p>Tell us your area and budget. We'll send matching apartment options straight to your WhatsApp.</p>
-<ul class="ticks">
-<li>Seef, Juffair, Bahrain Bay, Amwaj and Manama</li>
-<li>Replies on WhatsApp, no sign-up needed</li>
-<li>English, Hindi and Malayalam spoken</li>
-</ul>
+<div id="panel">
+<div class="top"><h2 id="an"></h2><a class="g" id="ag" href="#"></a></div>
+<p id="ab"></p>
+<div class="seg" id="seg">
+<button data-t="Studio" aria-pressed="false">Studio</button>
+<button data-t="1BHK" aria-pressed="true">1BHK</button>
+<button data-t="2BHK" aria-pressed="false">2BHK</button>
+</div>
+<div class="r"><input id="bud" type="number" inputmode="numeric" min="0" placeholder="Budget, BD per month" aria-label="Monthly budget in BD"><button class="wa" id="go">Send to WhatsApp</button></div>
+<nav class="l"><a href="/studio-apartments-bahrain">Studio guide</a><a href="/1-bedroom-apartments-bahrain">1BHK guide</a><a href="/2-bedroom-apartments-bahrain">2BHK guide</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
 </div>
 
-<form id="find" aria-labelledby="fh">
-<h2 id="fh">Get matching options on WhatsApp</h2>
-<label id="tl">Home type</label>
-<div class="seg" role="group" aria-labelledby="tl">
-<label><input type="radio" name="type" value="Studio"><span>Studio</span></label>
-<label><input type="radio" name="type" value="1BHK" checked><span>1BHK</span></label>
-<label><input type="radio" name="type" value="2BHK"><span>2BHK</span></label>
-</div>
-<label for="area">Preferred area</label>
-<select id="area" name="area">
-<option>Seef</option><option>Juffair</option><option>Bahrain Bay</option><option>Amwaj Islands</option><option>Manama</option><option>Any area</option>
-</select>
-<label for="budget">Monthly budget (BD)</label>
-<input id="budget" name="budget" type="number" inputmode="numeric" min="0" placeholder="e.g. 300">
-<label for="move">Move-in date</label>
-<input id="move" name="move" type="text" placeholder="e.g. 1 January or ASAP">
-<label for="name">Your name</label>
-<input id="name" name="name" type="text" autocomplete="name">
-<button class="go" type="submit">Send to WhatsApp</button>
-<p class="small">This opens WhatsApp with your details filled in. You choose whether to send.</p>
-</form>
-</div></div>
-
-<section id="how"><div class="wrap">
-<h2 class="t">How it works</h2>
-<p class="lead">Three steps, all on your phone.</p>
-<ol class="steps">
-<li><b>Share your needs</b>Pick the home type, area and budget above.</li>
-<li><b>Chat with us</b>WhatsApp opens with your details ready to send.</li>
-<li><b>Get options</b>We reply with apartments that fit and arrange viewings.</li>
-</ol>
-</div></section>
-
-<section id="areas" class="alt"><div class="wrap">
-<h2 class="t">Popular areas</h2>
-<p class="lead">Not sure where to live? Start with how you spend your day.</p>
-<div class="grid">
-<div class="card"><h3>Seef</h3><p>Malls, offices and restaurants close by. Good for working professionals.</p><a href="/seef-apartments/">Seef guide</a></div>
-<div class="card"><h3>Juffair</h3><p>Many apartment towers, cafés and dining. Popular with expats.</p><a href="/juffair-apartments/">Juffair guide</a></div>
-<div class="card"><h3>Bahrain Bay</h3><p>Waterfront setting with modern buildings and facilities.</p><a href="/bahrain-bay-apartments/">Bahrain Bay guide</a></div>
-<div class="card"><h3>Amwaj Islands</h3><p>Island living with sea views. A car is useful here.</p><a href="/amwaj-islands-properties/">Amwaj guide</a></div>
-<div class="card"><h3>Manama</h3><p>Central location with shops and transport nearby.</p><a href="/manama-apartments/">Manama guide</a></div>
-</div>
-</div></section>
-
-<section id="types"><div class="wrap">
-<h2 class="t">Choose your home size</h2>
-<p class="lead">Each guide covers what to compare before you commit.</p>
-<div class="grid">
-<div class="card"><h3>Studio</h3><p>One open room. Lower rent, ideal for one person.</p><a href="/studio-apartments-bahrain/">Studio guide</a></div>
-<div class="card"><h3>1 Bedroom</h3><p>Separate bedroom and living area. Good for singles or couples.</p><a href="/1-bedroom-apartments-bahrain/">1BHK guide</a></div>
-<div class="card"><h3>2 Bedroom</h3><p>Extra room for family, a flatmate or a home office.</p><a href="/2-bedroom-apartments-bahrain/">2BHK guide</a></div>
-</div>
-</div></section>
-
-<section id="faq" class="alt"><div class="wrap">
-<h2 class="t">Common questions</h2>
-<details><summary>Is the service free for tenants?</summary><p>Add your fee policy here before publishing, for example "Searching and enquiries are free."</p></details>
-<details><summary>What documents do I need to rent in Bahrain?</summary><p>Usually your CPR (ID), passport and residence permit, plus a deposit and the first rent payment. Requirements vary by landlord, so we confirm them with you.</p></details>
-<details><summary>Are utilities included in the rent?</summary><p>Many apartments quote the rent with electricity and water (EWA) included, but not all. Always ask before you decide.</p></details>
-<details><summary>How fast will I get a reply?</summary><p>Add your usual response time here, for example "Usually within a few hours."</p></details>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-<p>Bahrain Home Match · WhatsApp <a href="https://wa.me/97334086626">+973 3408 6626</a></p>
-<p>Listings and availability change quickly and are confirmed with the landlord or authorised agent. <a href="/privacy/">Privacy</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a></p>
-</div></footer>
-
-<a class="fab" href="https://wa.me/97334086626?text=Hi%2C%20I'm%20looking%20for%20an%20apartment%20in%20Bahrain." aria-label="Chat on WhatsApp">Chat on WhatsApp</a>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-document.getElementById('find').addEventListener('submit',function(e){
-  e.preventDefault();
-  var f=e.target,type=f.type.value,area=f.area.value,b=f.budget.value.trim(),m=f.move.value.trim(),n=f.name.value.trim();
-  var msg='Hi, I found you on Bahrain Home Match.\n'+
-    'Looking for: '+type+'\nArea: '+area+
-    '\nBudget: '+(b?'BD '+b+' per month':'Not sure yet')+
-    '\nMove-in: '+(m||'Flexible')+(n?'\nName: '+n:'');
-  window.open('https://wa.me/97334086626?text='+encodeURIComponent(msg),'_blank','noopener');
-});
+var NUM='97334086626',typ='1BHK',sel=0,fx=function(){};
+var A=[
+{n:'Seef',s:'seef-apartments',b:'Offices, malls and restaurants close together.',x:-4.2,z:-1.5,w:1.6,h:7.5},
+{n:'Juffair',s:'juffair-apartments',b:'Busy towers, cafés and dining. Popular with expats.',x:-1.6,z:2.6,w:1.5,h:5.5},
+{n:'Bahrain Bay',s:'bahrain-bay-apartments',b:'Modern waterfront buildings on the Manama coast.',x:2.2,z:-2.8,w:1.5,h:8.5},
+{n:'Amwaj Islands',s:'amwaj-islands-properties',b:'Island living with sea views. A car helps.',x:4.4,z:1.2,w:2.1,h:3.8},
+{n:'Manama',s:'manama-apartments',b:'Central capital with shops and transport nearby.',x:0.3,z:-0.2,w:1.7,h:6.2}
+];
+var $=function(i){return document.getElementById(i)};
+function pick(i){sel=i;var a=A[i];$('an').textContent=a.n;$('ab').textContent=a.b;$('ag').href='/'+a.s;$('ag').textContent=a.n+' guide';fx(i)}
+document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){typ=b.dataset.t;document.querySelectorAll('#seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+$('go').onclick=function(){var a=A[sel],b=$('bud').value.trim();
+var m='Hi, I found you on Bahrain Home Match.\nLooking for: '+typ+'\nArea: '+a.n+'\nBudget: '+(b?'BD '+b+' per month':'Not sure yet');
+window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(m),'_blank','noopener')};
+pick(0);
+
+try{
+var cv=$('c'),clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+var R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(window.devicePixelRatio,2));
+var S=new THREE.Scene();S.background=new THREE.Color(0x050805);S.fog=new THREE.Fog(0x050805,14,36);
+var C=new THREE.PerspectiveCamera(45,1,.1,100);
+
+var grid=new THREE.GridHelper(30,30,0x12a850,0x0c2a16);grid.material.transparent=true;grid.material.opacity=.5;S.add(grid);
+var disc=new THREE.Mesh(new THREE.CircleGeometry(10,64),new THREE.MeshBasicMaterial({color:0x06100a}));disc.rotation.x=-Math.PI/2;disc.position.y=-.01;S.add(disc);
+var ring=new THREE.Mesh(new THREE.RingGeometry(1.2,1.35,48),new THREE.MeshBasicMaterial({color:0x2dff7a,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;S.add(ring);
+
+function tex(a){var c=document.createElement('canvas');c.width=64;c.height=128;var g=c.getContext('2d');
+g.fillStyle='#07120a';g.fillRect(0,0,64,128);
+for(var y=4;y<128;y+=10)for(var x=4;x<64;x+=10){g.fillStyle=Math.random()<.35?'#2dff7a':'#0e2a17';g.fillRect(x,y,5,6)}
+var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(Math.round(a.w*1.2),Math.round(a.h*.9));return t}
+
+var T=A.map(function(a,i){
+var g=new THREE.Group();g.position.set(a.x,0,a.z);
+var geo=new THREE.BoxGeometry(a.w,a.h,a.w);
+var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex(a),color:0x446655}));m.position.y=a.h/2;m.userData.i=i;g.add(m);
+var e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x2dff7a,transparent:true,opacity:.4}));e.position.y=a.h/2;g.add(e);
+S.add(g);
+var d=document.createElement('div');d.className='tag';d.textContent=a.n;d.onclick=function(){pick(i)};document.body.appendChild(d);
+return{m:m,e:e,d:d,a:a}});
+
+var pp=new Float32Array(900);for(var i=0;i<900;i+=3){pp[i]=(Math.random()-.5)*24;pp[i+1]=Math.random()*11;pp[i+2]=(Math.random()-.5)*24}
+var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+var P=new THREE.Points(pg,new THREE.PointsMaterial({color:0x2dff7a,size:.07,transparent:true,opacity:.7}));S.add(P);
+
+var th=.6,ph=1.1,rad=17,trad=17,vth=0,idle=0,rw=1,tgt=new THREE.Vector3(0,3,0),ttg=new THREE.Vector3(0,3,0);
+fx=function(i){var a=A[i];ttg.set(a.x*.6,a.h*.35,a.z*.6);rw=a.w*.85;ring.position.set(a.x,.03,a.z);
+T.forEach(function(t,j){t.d.classList.toggle('on',j===i);t.m.material.color.set(j===i?0xffffff:0x446655);t.e.material.opacity=j===i?1:.4})};
+fx(sel);
+
+var ptr={},pd=0,moved=0,t0=0;
+function pinch(){var k=Object.keys(ptr);if(k.length<2)return 0;var a=ptr[k[0]],b=ptr[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)}
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;t0=Date.now();idle=0;pd=pinch()});
+cv.addEventListener('pointermove',function(e){var p=ptr[e.pointerId];if(!p)return;
+var dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;idle=0;
+if(Object.keys(ptr).length>1){var d=pinch();if(pd)trad=clamp(trad*pd/d,7,28);pd=d;moved=99}
+else{moved+=Math.abs(dx)+Math.abs(dy);vth=-dx*.006;th+=vth;ph=clamp(ph-dy*.004,.35,1.45)}});
+function end(e){var had=ptr[e.pointerId];delete ptr[e.pointerId];pd=0;
+if(had&&!Object.keys(ptr).length&&moved<8&&Date.now()-t0<400)tap(e.clientX,e.clientY)}
+cv.addEventListener('pointerup',end);
+cv.addEventListener('pointercancel',function(e){delete ptr[e.pointerId];pd=0});
+cv.addEventListener('wheel',function(e){e.preventDefault();trad=clamp(trad+e.deltaY*.01,7,28)},{passive:false});
+
+var RC=new THREE.Raycaster(),V=new THREE.Vector2();
+function tap(x,y){V.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);RC.setFromCamera(V,C);
+var h=RC.intersectObjects(T.map(function(t){return t.m}));if(h.length)pick(h[0].object.userData.i)}
+
+function rs(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;
+C.setViewOffset(w,h,0,Math.round($('panel').offsetHeight*.4),w,h);C.updateProjectionMatrix()}
+addEventListener('resize',rs);rs();
+
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,v3=new THREE.Vector3();
+function loop(t){requestAnimationFrame(loop);t*=.001;
+if(!Object.keys(ptr).length){th+=vth;vth*=.94;idle++;if(!rm&&idle>180)th+=.0015}
+rad+=(trad-rad)*.08;tgt.lerp(ttg,.06);
+C.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));C.lookAt(tgt);
+ring.scale.setScalar(rw*(1+.06*Math.sin(t*3)));
+T[sel].e.material.opacity=.75+.25*Math.sin(t*3);
+if(!rm)P.rotation.y+=.0006;
+T.forEach(function(k){v3.set(k.a.x,k.a.h+.5,k.a.z).project(C);
+k.d.style.display=v3.z<1?'block':'none';k.d.style.left=(v3.x*.5+.5)*innerWidth+'px';k.d.style.top=(-v3.y*.5+.5)*innerHeight+'px'});
+R.render(S,C)}
+requestAnimationFrame(loop);
+}catch(err){document.querySelector('.intro p').textContent='The 3D view is not supported on this device. Pick your area below.'}
 </script>
 </body>
 </html>
